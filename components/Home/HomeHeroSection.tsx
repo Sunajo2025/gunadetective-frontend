@@ -52,7 +52,7 @@ export default function HomeHeroSection() {
 
         {/* Subtext */}
         <p
-          className="text-gray-400 text-base sm:text-lg max-w-xl mx-auto font-light"
+          className="text-white text-base sm:text-lg max-w-xl mx-auto font-light"
           style={{ fontFamily: '"Satoshi", sans-serif' }}
         >
           From surveillance to digital forensics  we combine technology and human insight
