@@ -32,43 +32,54 @@ export default function DetectiveContactSection() {
   return (
     <section
       id="contact"
-      className="min-h-[100svh]  relative overflow-hidden flex items-center py-20 sm:py-28 px-6 sm:px-10 bg-[#050509]"
+      className="relative w-full bg-black text-white py-20 sm:py-24 px-4 sm:px-6 lg:px-10 overflow-hidden flex justify-center"
     >
-      {/* Background Grid Pattern */}
-      <div className="absolute  inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:64px_64px] opacity-40"></div>
+      {/* ===== Background Layers ===== */}
+      <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_20%_30%,rgba(109,114,255,0.15)_0%,transparent_70%),radial-gradient(circle_at_80%_60%,rgba(147,150,255,0.1)_0%,transparent_70%),radial-gradient(circle_at_50%_80%,rgba(109,114,255,0.2)_0%,transparent_70%)]"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:70px_70px] opacity-20"></div>
 
-      {/* Subtle Glow */}
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-500/20 blur-3xl rounded-full animate-pulse-slow"></div>
-
-      <div className="max-w-6xl mx-auto w-full z-10 grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+      {/* ===== Main Container ===== */}
+      <div className="relative z-20 w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 items-start">
+        
         {/* ===== Left Side Content ===== */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="space-y-6 sm:space-y-8"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col gap-6 text-left"
         >
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-[500] leading-tight text-white"
-            style={{ fontFamily: 'Poppins, sans-serif' }}
+            className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight"
+            style={{
+              fontFamily: '"Clash Display", sans-serif',
+              background: 'linear-gradient(to right, #FFFFFF, #B8BAFF)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
           >
-            Confidential Inquiry<br />
-            <span className="text-indigo-400">Starts Here</span>
+            Confidential Inquiry <br />
+            Starts Here
           </h2>
 
-          
+          <p
+            className="text-gray-300 text-base sm:text-lg leading-relaxed"
+            style={{ fontFamily: '"Satoshi", sans-serif' }}
+          >
+            Whether it’s a personal concern or corporate matter, our team of professional detectives ensures every case is
+            handled with <span className="text-[#B8BAFF] font-medium">confidentiality, precision, and integrity.</span>
+          </p>
 
-          {/* Key Points */}
+          {/* Bullet Points */}
           <div className="space-y-3 sm:space-y-4">
             {[
-              'All investigations are strictly confidential.',
-              'Reports delivered within 48 hours of completion.',
-              'Trained private investigators across India.',
+              'All investigations remain 100% confidential.',
+              'Detailed reports within 48 hours of completion.',
+              'Experienced investigators across major cities.',
             ].map((text, index) => (
               <div key={index} className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-indigo-500 flex items-center justify-center mt-1">
+                <div className="w-5 h-5 rounded-full bg-[#B8BAFF] flex items-center justify-center mt-1">
                   <svg
-                    className="w-3 h-3 text-white"
+                    className="w-3 h-3 text-black"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -76,84 +87,64 @@ export default function DetectiveContactSection() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <p className="text-gray-300 text-sm sm:text-base" style={{ fontFamily: 'Raleway, sans-serif' }}>
+                <p
+                  className="text-gray-400 text-sm sm:text-base leading-relaxed"
+                  style={{ fontFamily: '"Satoshi", sans-serif' }}
+                >
                   {text}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* Call or Mail */}
-          <div className="pt-6 space-y-3">
+          {/* Contact Info */}
+          <div className="pt-4 space-y-2">
             <a
               href="mailto:contact@detectiveagency.com"
-              className="text-white text-lg hover:text-indigo-400 transition-colors block"
+              className="text-[#B8BAFF] text-lg font-medium hover:text-white transition-colors block"
+              style={{ fontFamily: '"Satoshi", sans-serif' }}
             >
               contact@detectiveagency.com
             </a>
-            <p className="text-gray-400 text-sm sm:text-base">Available 24/7 for urgent cases and consultations.</p>
+            <p
+              className="text-gray-400 text-sm sm:text-base"
+              style={{ fontFamily: '"Satoshi", sans-serif' }}
+            >
+              Available 24/7 for urgent inquiries and private consultations.
+            </p>
           </div>
 
-          {/* Animated Button */}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            className="cursor-pointer relative inline-flex items-center gap-2 px-7 py-3 rounded-full font-[500] text-sm sm:text-base tracking-wide group overflow-hidden"
-            style={{
-              background: 'linear-gradient(to right, #4A4DFF, #050509)',
-              fontFamily: 'Poppins, sans-serif',
-            }}
-          >
-            <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none">
-              <div className="absolute inset-0 animate-border-rotate">
-                <div
-                  className="absolute w-16 h-full"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, transparent, white, rgba(79, 70, 229, 0.9), transparent)',
-                    filter: 'blur(8px)',
-                  }}
-                />
-              </div>
-            </div>
-            <span
-              className="z-10 relative bg-gradient-to-r from-white to-indigo-400 bg-clip-text text-transparent"
-            >
-              Request a Consultation
-            </span>
-            <span className="z-10 relative transition-transform group-hover:translate-x-1 text-indigo-400">
-              →
-            </span>
-          </motion.button>
+  
+          
         </motion.div>
 
         {/* ===== Right Side Form ===== */}
         <motion.form
           onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
           className="space-y-6 sm:space-y-7"
         >
-          {/* Name & Email */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          {/* Full Name & Email */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="text-white text-sm mb-2 block font-[500]">Full Name*</label>
+              <label className="block text-sm text-[#B8BAFF] font-medium mb-2">Full Name*</label>
               <input
                 type="text"
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-400 transition"
+                className="w-full px-4 py-3 bg-white/5 border border-[#B8BAFF]/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#B8BAFF] transition"
                 placeholder="Enter your name"
               />
             </div>
             <div>
-              <label className="text-white text-sm mb-2 block font-[500]">Email*</label>
+              <label className="block text-sm text-[#B8BAFF] font-medium mb-2">Email*</label>
               <input
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-400 transition"
+                className="w-full px-4 py-3 bg-white/5 border border-[#B8BAFF]/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#B8BAFF] transition"
                 placeholder="Enter your email"
               />
             </div>
@@ -161,24 +152,24 @@ export default function DetectiveContactSection() {
 
           {/* Phone */}
           <div>
-            <label className="text-white text-sm mb-2 block font-[500]">Phone Number*</label>
+            <label className="block text-sm text-[#B8BAFF] font-medium mb-2">Phone Number*</label>
             <input
               type="tel"
               value={formData.phoneNumber}
               onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
-              className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-400 transition"
+              className="w-full px-4 py-3 bg-white/5 border border-[#B8BAFF]/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#B8BAFF] transition"
               placeholder="+91 98765 43210"
             />
           </div>
 
           {/* Case Details */}
           <div>
-            <label className="text-white text-sm mb-2 block font-[500]">Case Details*</label>
+            <label className="block text-sm text-[#B8BAFF] font-medium mb-2">Case Details*</label>
             <textarea
               rows={4}
               value={formData.caseDetails}
               onChange={(e) => setFormData({ ...formData, caseDetails: e.target.value })}
-              className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-400 transition resize-none"
+              className="w-full px-4 py-3 bg-white/5 border border-[#B8BAFF]/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#B8BAFF] transition resize-none"
               placeholder="Briefly describe your case"
             />
           </div>
@@ -187,46 +178,29 @@ export default function DetectiveContactSection() {
           <button
             type="submit"
             disabled={isSubmitting || submitSuccess}
-            className="w-full cursor-pointer py-3.5 sm:py-4 bg-white hover:bg-gray-100 text-gray-900 rounded-full font-[500] transition-all hover:scale-[1.02] disabled:opacity-90 disabled:cursor-not-allowed disabled:hover:scale-100 relative overflow-hidden"
+            className="w-full py-3.5 sm:py-4 bg-gradient-to-r from-[#B8BAFF] to-[#1E1E2A] hover:from-[#C2C4FF] hover:to-[#2B2B3A] text-black font-semibold rounded-full transition-transform hover:scale-[1.02] disabled:opacity-90 disabled:hover:scale-100"
+            style={{ fontFamily: '"Satoshi", sans-serif' }}
           >
-            {isSubmitting ? (
-              <span className="flex items-center justify-center gap-2">
-                <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Sending...
-              </span>
-            ) : submitSuccess ? (
-              <span className="flex items-center justify-center gap-2 animate-successPulse">
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                Message Sent
-              </span>
-            ) : (
-              'Submit Inquiry'
-            )}
+            {isSubmitting ? 'Sending...' : submitSuccess ? 'Message Sent ✓' : 'Submit Inquiry'}
           </button>
         </motion.form>
       </div>
 
-      {/* Animation Styles */}
+      {/* ===== Animations ===== */}
       <style jsx>{`
+        @import url('https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=satoshi@400,500&display=swap');
+
         @keyframes border-rotate {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(400%); }
-        }
-        .animate-border-rotate {
-          animation: border-rotate 3s linear infinite;
+          0% {
+            transform: translateX(-100%);
+          }
+          100% {
+            transform: translateX(400%);
+          }
         }
 
-        @keyframes successPulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.9; transform: scale(1.05); }
-        }
-        .animate-successPulse {
-          animation: successPulse 0.6s ease-out;
+        .animate-border-rotate {
+          animation: border-rotate 3s linear infinite;
         }
       `}</style>
     </section>
