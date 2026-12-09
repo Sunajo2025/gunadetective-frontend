@@ -1,0 +1,30 @@
+@property --neon-border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 35deg;
+}
+
+.border {
+  border: var(--neon-width, 1px) solid transparent;
+  background:
+    linear-gradient(var(--neon-fill, #161311), var(--neon-fill, #161311)) padding-box,
+    conic-gradient(
+      from var(--neon-border-angle, 35deg),
+      var(--neon-track, #73584a) 0deg var(--neon-start, 342deg),
+      var(--neon-color, #e95b24) var(--neon-glow, 348deg),
+      var(--neon-core, #ffd5a6) 354deg 356deg,
+      var(--neon-track, #73584a) 360deg
+    ) border-box;
+  animation: neon-orbit var(--neon-duration, 4s) linear var(--neon-delay, 0s) infinite;
+}
+
+@keyframes neon-orbit {
+  from { --neon-border-angle: 35deg; }
+  to { --neon-border-angle: 395deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border {
+    animation: none;
+  }
+}

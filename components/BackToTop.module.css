@@ -1,0 +1,38 @@
+.button {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: max(var(--site-gutter), env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(#fb550c var(--scroll-progress), #d2b9aa 0);
+  box-shadow: 0 4px 18px #0005;
+  color: #faf7f3;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #fff0e5;
+  border-radius: 50%;
+  background: #181412;
+}
+
+.button:hover span {
+  background: #382117;
+}
+
+.button:focus-visible {
+  outline: 2px solid #fb550c;
+  outline-offset: 4px;
+}

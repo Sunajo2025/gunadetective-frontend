@@ -1,0 +1,195 @@
+.showcase {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(108px, 13vw, 210px) clamp(16px, 3vw, 52px) clamp(68px, 9vw, 144px);
+  background: linear-gradient(180deg, #e8e3da, #3c3a37 64px, #0d0d0d 103px, #080808 70%, #000);
+  color: #f7f5ef;
+}
+
+.showcase::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url('/Home/hero-grain.png') repeat;
+  opacity: 0.3;
+  mask-image: linear-gradient(transparent, #000 110px, #000 89%, transparent);
+  content: '';
+}
+
+.layout {
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.36fr);
+  align-items: end;
+  gap: clamp(24px, 6vw, 100px);
+  margin-inline: 10% 6%;
+  margin-bottom: clamp(30px, 6vw, 85px);
+}
+
+.intro h2 {
+  max-width: 16ch;
+  font-size: clamp(2.35rem, 5.3vw, 6rem);
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+
+.summary,
+.card p {
+  color: #c3bfb7;
+  font-size: clamp(0.83rem, 1.13vw, 1rem);
+  line-height: 1.6;
+}
+
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  color: #f7f5ef;
+  font-weight: 600;
+}
+
+.explore svg {
+  color: #fb773e;
+}
+
+.explore:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(32px, 5vw, 85px) clamp(36px, 10vw, 155px);
+}
+
+.card {
+  width: 89%;
+}
+
+.card:nth-child(2n) {
+  justify-self: end;
+  margin-top: clamp(40px, 6vw, 95px);
+}
+
+.card:nth-child(3) {
+  justify-self: center;
+  width: 73%;
+}
+
+.cardLink {
+  display: block;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #ffffff25;
+  background: #222;
+}
+
+.card:first-child .photo {
+  aspect-ratio: 1.03;
+}
+
+.card:nth-child(3) .photo {
+  aspect-ratio: 1;
+}
+
+.photo img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition: transform 260ms ease, filter 260ms ease;
+}
+
+.cardLink:hover img {
+  transform: scale(1.035);
+  filter: grayscale(0.55);
+}
+
+.card h3 {
+  margin-top: 14px;
+  font-size: clamp(1.25rem, 2.2vw, 2.3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.card p {
+  max-width: 40ch;
+  margin-top: 5px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.footer span,
+.footer svg {
+  border: 1px solid #ffffff24;
+  border-radius: 999px;
+  background: #171717;
+}
+
+.footer span {
+  padding: 6px 10px;
+  font-size: 0.72rem;
+}
+
+.footer svg {
+  box-sizing: content-box;
+  padding: 5px;
+  color: #fb773e;
+}
+
+.cardLink:hover h3 {
+  color: #ffd0ba;
+}
+
+.showcase a:focus-visible {
+  outline: 2px solid #fb773e;
+  outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+  .intro,
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    gap: 14px;
+    margin-inline: 0;
+  }
+
+  .card:nth-child(n) {
+    justify-self: stretch;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .card:nth-child(n) .photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img {
+    transition: none;
+  }
+
+  .cardLink:hover img {
+    transform: none;
+  }
+}

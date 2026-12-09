@@ -3,13 +3,20 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --site-gutter: clamp(16px, 3vw, 52px);
+  --site-header-height: 72px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --site-header-height: 60px;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body), Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,11 +29,24 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, sans-serif;
 }
 
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), Arial, sans-serif;
+    font-weight: 700;
+  }
+}
 
 /* globals.css */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--site-header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

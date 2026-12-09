@@ -1,0 +1,104 @@
+.section {
+  padding: clamp(24px, 4vw, 58px) var(--site-gutter);
+  background: #fff;
+  color: #f7f4ef;
+}
+
+.panel {
+  --neon-fill: #161311;
+  --neon-track: #493a32;
+  --neon-width: 2px;
+  --neon-start: 326deg;
+  --neon-glow: 345deg;
+  --neon-color: #ff580a;
+  --neon-core: #fff1cd;
+  --neon-duration: 7s;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(22px, 5.5vw, 90px);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(19px, 3.5vw, 56px);
+}
+
+.panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url('/Home/hero-grain.png') repeat,
+    radial-gradient(ellipse at 100% 100%, #67351b, transparent 65%);
+  opacity: 0.52;
+  content: '';
+}
+
+.panel h2 {
+  font-size: clamp(1.95rem, 4.45vw, 4.7rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.panel p {
+  margin-top: 10px;
+  color: #d4c9c0;
+  font-size: clamp(0.83rem, 1.2vw, 1rem);
+}
+
+.contact {
+  --neon-fill: #221a15;
+  --neon-width: 1px;
+  --neon-duration: 5s;
+  --neon-delay: -2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 18px;
+  padding-inline: 12px;
+  color: #fff2e8;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.contact:hover {
+  --neon-fill: #342115;
+}
+
+.contact:focus-visible {
+  outline: 2px solid #ffa97f;
+  outline-offset: 4px;
+}
+
+.contact svg,
+.areas svg {
+  flex: none;
+  color: #ff9b66;
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.areas li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 9px clamp(8px, 1.4vw, 19px);
+  border: 1px solid #ffa97838;
+  background: #100e0dbd;
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+}
+
+@media (max-width: 650px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

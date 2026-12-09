@@ -1,0 +1,145 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(55px, 9vw, 130px) var(--site-gutter) 0;
+  background:
+    linear-gradient(180deg, #000, #0000 125px),
+    radial-gradient(ellipse at 90% 105%, #2e2e2c, transparent 52%),
+    #090909;
+  color: #f6f5f2;
+}
+
+.footer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(130deg, transparent 69%, #ffffff09 73%, transparent 74%, transparent 78%, #ffffff14 82%, transparent 84%),
+    url('/Home/hero-grain.png') repeat;
+  opacity: 0.42;
+  mask-image: linear-gradient(transparent, #000 25%);
+  pointer-events: none;
+  content: '';
+}
+
+.inner {
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(20px, 5vw, 82px);
+  padding-bottom: clamp(35px, 7vw, 96px);
+}
+
+.navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.label {
+  margin-bottom: 10px;
+  color: #b8b5af;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 0.85rem;
+}
+
+.footer a:hover {
+  color: #ffaf8a;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #ffaf8a;
+  outline-offset: 4px;
+}
+
+.contact {
+  justify-self: end;
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ffffff4d;
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-size: clamp(1.65rem, 3.8vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+
+.contactLink svg {
+  flex: none;
+  width: clamp(19px, 2.8vw, 37px);
+  height: auto;
+  color: #fb773e;
+}
+
+.brandRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 4vw, 70px);
+  padding-block: clamp(23px, 3.5vw, 54px);
+  border-top: 1px solid #ffffff29;
+}
+
+.wordmark {
+  justify-self: start;
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-size: clamp(2rem, 5.7vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.wordmark span {
+  color: #fb550c;
+}
+
+.location,
+.copyright {
+  color: #c3c0b9;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.copyright {
+  padding-block: 14px;
+  border-top: 1px solid #ffffff29;
+}
+
+@media (max-width: 680px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .contact {
+    justify-self: start;
+  }
+
+  .brandRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+}

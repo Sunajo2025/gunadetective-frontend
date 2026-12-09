@@ -1,0 +1,158 @@
+.header {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  min-height: var(--site-header-height);
+  padding-inline: var(--site-gutter);
+  border-bottom: 1px solid #ffffff20;
+  background: #080808;
+  color: #f7f7f5;
+  transition: transform 220ms ease;
+}
+
+.header[data-hidden='true']:not(:has(:focus-visible, .menu:popover-open)) {
+  transform: translateY(-100%);
+}
+
+.header :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.wordmark {
+  flex: none;
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-size: clamp(1rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.wordmark span {
+  color: #fb550c;
+}
+
+.desktopNav {
+  display: flex;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.desktopNav a,
+.contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding-inline: clamp(12px, 1.15vw, 19px);
+  border-radius: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.desktopNav a {
+  background: #171717;
+  color: #f7f7f5;
+}
+
+.desktopNav a:hover,
+.desktopNav a[aria-current='page'] {
+  background: #24201e;
+  color: #ffb496;
+}
+
+.menuToggle {
+  display: none;
+  place-content: center;
+  gap: 5px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  cursor: pointer;
+}
+
+.menuToggle span {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+
+.menuToggle span:last-child {
+  width: 15px;
+}
+
+.menu {
+  display: none;
+  position: fixed;
+  inset: var(--site-header-height) var(--site-gutter) auto auto;
+  width: min(300px, calc(100% - var(--site-gutter) * 2));
+  max-height: calc(100dvh - var(--site-header-height));
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid #424242;
+  background: #131313;
+  color: #fff;
+}
+
+.menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 13px;
+}
+
+.menu a + a {
+  border-top: 1px solid #ffffff20;
+}
+
+.menu a:hover,
+.menu a[aria-current='page'] {
+  color: #ffa17a;
+}
+
+.contact {
+  flex: none;
+  min-height: 46px;
+  margin-inline-start: clamp(8px, 2.4vw, 40px);
+  background: #fb550c;
+  color: #101010;
+  font-weight: 600;
+}
+
+.contact:hover,
+.contact[aria-current='page'] {
+  background: #ff773e;
+}
+
+@media (max-width: 760px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .menuToggle {
+    display: grid;
+  }
+
+  .menu:popover-open {
+    display: block;
+  }
+
+  .contact {
+    min-height: 44px;
+    margin-inline-start: 0;
+    padding-inline: 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
